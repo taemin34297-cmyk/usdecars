@@ -1,0 +1,39 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.0.5' // 🌟 4.0.5는 너무 최신이라 3.2.5로 안정화하는걸 추천해!
+    id 'io.spring.dependency-management' version '1.1.4'
+}
+
+group = 'com.example.yjw'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // 1. Web & JPA (핵심 기능)
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // 2. Database (MariaDB 전용)
+    runtimeOnly 'org.mariadb.jdbc:mariadb-java-client'
+
+    // 3. Lombok (편의 기능)
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // 4. Test (테스트 도구)
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
